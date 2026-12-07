@@ -1,0 +1,8 @@
+.git
+.github
+docker
+tests
+_includes/config.inc.php
+temp/*
+!temp/.htaccess
+!temp/index.php
