@@ -307,6 +307,7 @@ return array(
     'DomainMOD\\Segment' => $baseDir . '/classes/DomainMOD/Segment.php',
     'DomainMOD\\SessionLock' => $baseDir . '/classes/DomainMOD/SessionLock.php',
     'DomainMOD\\SiteHost' => $baseDir . '/classes/DomainMOD/SiteHost.php',
+    'DomainMOD\\Spaceship' => $baseDir . '/classes/DomainMOD/Spaceship.php',
     'DomainMOD\\Smtp' => $baseDir . '/classes/DomainMOD/Smtp.php',
     'DomainMOD\\SslAssets' => $baseDir . '/classes/DomainMOD/SslAssets.php',
     'DomainMOD\\SslBulk' => $baseDir . '/classes/DomainMOD/SslBulk.php',

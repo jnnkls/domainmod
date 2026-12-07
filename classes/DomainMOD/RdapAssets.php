@@ -68,7 +68,8 @@ class RdapAssets
         '1068' => 'Namecheap',
         '1479' => 'NameSilo',
         '433' => 'OVH',
-        '1861' => 'Porkbun');
+        '1861' => 'Porkbun',
+        '3862' => 'Spaceship');
 
     public function __construct()
     {

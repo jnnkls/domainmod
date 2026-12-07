@@ -528,6 +528,7 @@ class ComposerStaticInitc644515a34dbbb52e346576667b33e22
         'DomainMOD\\Segment' => __DIR__ . '/../..' . '/classes/DomainMOD/Segment.php',
         'DomainMOD\\SessionLock' => __DIR__ . '/../..' . '/classes/DomainMOD/SessionLock.php',
         'DomainMOD\\SiteHost' => __DIR__ . '/../..' . '/classes/DomainMOD/SiteHost.php',
+        'DomainMOD\\Spaceship' => __DIR__ . '/../..' . '/classes/DomainMOD/Spaceship.php',
         'DomainMOD\\Smtp' => __DIR__ . '/../..' . '/classes/DomainMOD/Smtp.php',
         'DomainMOD\\SslAssets' => __DIR__ . '/../..' . '/classes/DomainMOD/SslAssets.php',
         'DomainMOD\\SslBulk' => __DIR__ . '/../..' . '/classes/DomainMOD/SslBulk.php',

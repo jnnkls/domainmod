@@ -439,6 +439,12 @@ class DomainQueue
             list($api_key, $api_secret) = $this->api->getKeySecret($row->account_id);
             list($domain_count, $domain_list) = $registrar->getDomainList($api_key, $api_secret);
 
+        } elseif ($row->api_registrar_name == 'Spaceship') {
+
+            $registrar = new Spaceship();
+            list($api_key, $api_secret) = $this->api->getKeySecret($row->account_id);
+            list($domain_count, $domain_list) = $registrar->getDomainList($api_key, $api_secret);
+
         } elseif ($row->api_registrar_name == 'SiteHost') {
 
             $registrar = new SiteHost();
@@ -808,6 +814,12 @@ class DomainQueue
             $registrar = new ResellerClub();
             list($reseller_id, $api_key) = $this->api->getResellerIdKey($registrar_account_id);
             list($expiration_date, $dns_servers, $privacy_status, $autorenew_status) = $registrar->getFullInfo($reseller_id, $api_key, $domain);
+
+        } elseif ($api_registrar_name == 'Spaceship') {
+
+            $registrar = new Spaceship();
+            list($api_key, $api_secret) = $this->api->getKeySecret($registrar_account_id);
+            list($expiration_date, $dns_servers, $privacy_status, $autorenew_status) = $registrar->getFullInfo($api_key, $api_secret, $domain);
 
         } elseif ($api_registrar_name == 'SiteHost') {
 
