@@ -121,9 +121,16 @@ class Spaceship
 
             }
 
-            // a short page before the total is reached would otherwise loop over the same empty skip forever
-            if (!$items) break;
             $skip += count($items);
+
+            // an empty page before the total is reached means the list changed or was cut short, so it's retried
+            // rather than imported as complete
+            if (!$items && $skip < $total) {
+
+                $this->logFailure('Unable to get domain list (fewer domains than the total)', null, $api_key);
+                return array('', '');
+
+            }
 
         }
 
@@ -151,7 +158,7 @@ class Spaceship
         $privacy_level = RegistrarResponse::text(RegistrarResponse::get($details, 'privacyProtection', 'level'));
         $hosts = RegistrarResponse::get($details, 'nameservers', 'hosts') ?? array();
 
-        if ($expiration_date === '' || !is_bool($autorenew) || $privacy_level === '' || !is_array($hosts)
+        if ($expiration_date === '' || !is_bool($autorenew) || !in_array($privacy_level, array('public', 'high'), true) || !is_array($hosts)
             || count($hosts) !== count(array_filter($hosts, 'is_string'))) {
 
             $this->logFailure('Unable to get domain details (unreadable expiry date, DNS servers, privacy or auto renewal status)', null, $api_key, $domain);
@@ -183,8 +190,8 @@ class Spaceship
 
     public function processPrivacy($privacy_level)
     {
-        // Spaceship's privacy levels are "public" (off) and "high" (on)
-        return $privacy_level === 'public' ? '0' : '1';
+        // Spaceship's privacy levels are "public" (off) and "high" (on), and getFullInfo() refuses any other
+        return $privacy_level === 'high' ? '1' : '0';
     }
 
     protected function logFailure($log_message, $array_results, $api_key, $domain = '')

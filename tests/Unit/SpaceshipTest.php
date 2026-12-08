@@ -92,11 +92,12 @@ class SpaceshipTest extends TestCase
         $this->assertSame(array(0, array()), $this->spaceship(array(self::page(array(), 0)))->getDomainList('key', 'secret'));
     }
 
-    public function testAListThatStopsShortEndsWithoutLooping()
+    // a regression test: an empty page before the total was reached ended the list as if it were complete
+    public function testAListThatStopsShortIsRetried()
     {
         $spaceship = $this->spaceship(array(self::page(self::names(1, 2), 5), self::page(array(), 5)));
 
-        $this->assertSame(array(2, self::names(1, 2)), $spaceship->getDomainList('key', 'secret'));
+        $this->assertSame(array('', ''), $spaceship->getDomainList('key', 'secret'));
         $this->assertCount(2, $spaceship->urls);
     }
 
@@ -158,6 +159,7 @@ class SpaceshipTest extends TestCase
             self::details(array('expirationDate' => '2027-02-30T00:00:00.000Z')),
             self::details(array('autoRenew' => 'true')),
             self::details(array('privacyProtection' => array('level' => null))),
+            self::details(array('privacyProtection' => array('level' => 'medium'))),
             self::details(array('nameservers' => array('hosts' => 'ns1.example.net'))),
             self::details(array('nameservers' => array('hosts' => array('ns1.example.net', array())))),
         );
